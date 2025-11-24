@@ -1,0 +1,210 @@
+* {
+  margin: 0;
+}
+
+.scene1_bg {
+  position: relative;
+  width: 100%;
+  min-height: 200vh;
+  overflow: hidden; 
+
+  /* the sky gradient */
+ background: linear-gradient(
+    to bottom,
+    #0a0219 0%,
+    #120331 25%,
+    #1c0849 50%,
+    #2a0f63 75%,
+    #3b1b75 100%
+  );
+} 
+
+/* star field layer */
+.scene1_bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1.5px 1.5px at 30% 80%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(2px 2px at 50% 10%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1px 1px at 70% 30%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(2px 2px at 90% 70%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1.2px 1.2px at 20% 60%, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1.8px 1.8px at 40% 40%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1.4px 1.4px at 80% 50%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 60% 90%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(2px 2px at 15% 85%, rgba(255,255,255,0.9), transparent),
+    radial-gradient(1.5px 1.5px at 55% 55%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 75% 15%, rgba(255,255,255,0.7), transparent);
+
+  background-size: cover;
+  will-change: transform;
+}
+
+
+.scene1_bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 12%, rgba(255,255,255,0.75), transparent),
+    radial-gradient(1px 1px at 25% 90%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(2px 2px at 65% 30%, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1.5px 1.5px at 80% 10%, rgba(255,255,255,0.7), transparent),
+    radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,0.6), transparent);
+
+  opacity: 0.65;
+}
+
+.scene1_bg::before {
+  transform: translateY(var(--star-offset));
+}
+
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+
+
+
+
+
+
+.scene1_bg{
+  width: 100%;
+  height: 800px;
+  background: linear-gradient(
+    to bottom,
+    #0a0219 0%,
+    #120331 25%,
+    #1c0849 50%,
+    #2a0f63 75%,
+    #3b1b75 100%
+  ) no-repeat;
+  
+}
+
+
+.meteor {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(240, 240, 217) 40%, rgba(255,255,255,0) 80%); 
+  box-shadow:
+    0 0 12px 4px rgba(255,255,255,0.9),
+    -40px 0 60px rgba(255,255,255,0.25),
+    -80px 0 80px rgba(255,255,255,0.15);
+
+  top: 20vh;
+  left: 70vw;
+
+  will-change: transform;
+}
+
+
+.starfield {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  background: white;
+  top: 0;
+  left: 0;
+  opacity: 0.8;
+  box-shadow:
+    120px 200px white,
+    340px 500px white,
+    800px 120px white,
+    900px 750px white,
+    1300px 300px white,
+    1600px 900px white;
+}
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  opacity: .8;
+}
+
+
+
+.moon {
+  position: absolute;
+  top: 15vh;
+  left: 10vw;
+
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgb(255, 255, 240) 0%,
+    rgb(230, 230, 210) 40%,
+    rgb(200, 200, 190) 70%,
+    rgba(0, 0, 0, 0) 100%
+  );
+
+  box-shadow:
+    0 0 40px 12px rgba(255, 255, 240, 0.4),
+    0 0 80px 20px rgba(255, 255, 240, 0.2);
+
+  z-index: 20; /* floats above stars */
+}
+
+@keyframes meteorFall {
+  0% {
+    transform: translate(0, 0) rotate(45deg);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-120vw, 120vh) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+.meteor {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255,255,240) 40%, rgba(255,255,255,0) 70%);
+  
+  /* Tail */
+  box-shadow:
+    0 0 8px 3px rgba(255,255,255,0.9),
+    -60px 0 20px rgba(255,255,255,0.25),
+    -100px 0 30px rgba(255,255,255,0.15);
+
+  top: 10vh;
+  left: 85vw;
+
+  animation: meteorFall 3.5s linear infinite;
+  will-change: transform;
+}
+
+
+.crash {
+  animation-name: meteorCrash;
+}
+
+@keyframes meteorCrash {
+  0% { opacity: 1; transform: translate(0,0) rotate(45deg); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50vw, 60vh) scale(0.2); }
+}
+
+
